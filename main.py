@@ -53,6 +53,11 @@ def run() -> int:
     message = one_line(MESSAGE)
     with open(OUT_PATH, "w", encoding="utf-8") as out:
         out.write(message + "\n")
+    # Read back and verify the write round-tripped exactly.
+    with open(OUT_PATH, encoding="utf-8") as out:
+        if out.read() != message + "\n":
+            print("round-trip check failed: entry.txt differs from message", file=sys.stderr)
+            return 1
     print(f"{message} ({len(message)} chars, {len(message.split())} words)")
     return 0
 
